@@ -103,9 +103,9 @@ function App() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {[
               {
-                title: 'Research Paper',
-                description: 'A groundbreaking research paper on computational methods and advanced algorithms.',
-                arxiv: 'https://arxiv.org/abs/2601.03330',
+                title: 'Chronology as a Consistency Invariant in Composable Information Systems',
+                description: 'We formalize a minimal setting in which a chronology is forced by consistency of distributed information under local composability. We define operational influence relations on events and prove that strong influence is acyclic under global satisfiability.',
+                pdfUrl: 'https://arxiv.org/pdf/2601.03330',
               },
             ].map((publication) => (
               <div key={publication.title} className="bg-white rounded-2xl p-6 border border-gray-200 hover:border-blue-300 transition-all duration-300 hover:shadow-lg">
@@ -115,12 +115,12 @@ function App() {
                 </div>
                 <p className="text-gray-700 mb-6 leading-relaxed">{publication.description}</p>
                 <a
-                  href={publication.arxiv}
+                  href={publication.pdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-block px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200"
                 >
-                  View on arXiv
+                  Read Paper
                 </a>
               </div>
             ))}
