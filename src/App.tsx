@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Github, Linkedin, Mail, Code2, Briefcase, User, Send } from 'lucide-react';
+import { Github, Linkedin, Mail, Briefcase, User } from 'lucide-react';
 
 function App() {
   const [activeSection, setActiveSection] = useState('home');
@@ -19,7 +19,7 @@ function App() {
           <div className="flex justify-between items-center">
             <h1 className="text-2xl font-bold text-gray-900">Portfolio</h1>
             <div className="flex gap-8">
-              {['home', 'about', 'skills', 'projects', 'contact'].map((section) => (
+              {['home', 'about', 'publications'].map((section) => (
                 <button
                   key={section}
                   onClick={() => scrollToSection(section)}
@@ -96,128 +96,38 @@ function App() {
         </div>
       </section>
 
-      <section id="skills" className="min-h-screen flex items-center justify-center px-6 py-20">
-        <div className="max-w-6xl w-full">
-          <h2 className="text-4xl font-bold text-gray-900 mb-12 text-center">Skills & Technologies</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              { category: 'Frontend', skills: ['React', 'TypeScript', 'Tailwind CSS', 'Next.js', 'Vue.js'] },
-              { category: 'Backend', skills: ['Node.js', 'Express', 'PostgreSQL', 'MongoDB', 'Supabase'] },
-              { category: 'Tools & Others', skills: ['Git', 'Docker', 'AWS', 'CI/CD', 'REST APIs'] },
-            ].map((group) => (
-              <div key={group.category} className="bg-white rounded-2xl p-6 border border-gray-200 hover:border-blue-300 transition-colors duration-300">
-                <h3 className="text-xl font-semibold text-blue-600 mb-4 flex items-center gap-2">
-                  <Code2 size={24} />
-                  {group.category}
-                </h3>
-                <ul className="space-y-2">
-                  {group.skills.map((skill) => (
-                    <li key={skill} className="text-gray-700 flex items-center gap-2">
-                      <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      <section id="projects" className="min-h-screen flex items-center justify-center px-6 py-20 bg-gray-50">
+      <section id="publications" className="min-h-screen flex items-center justify-center px-6 py-20 bg-gray-50">
         <div className="max-w-6xl w-full">
-          <h2 className="text-4xl font-bold text-gray-900 mb-12 text-center">Featured Projects</h2>
+          <h2 className="text-4xl font-bold text-gray-900 mb-12 text-center">Publications</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {[
               {
-                title: 'E-Commerce Platform',
-                description: 'A full-featured online shopping platform with payment integration, inventory management, and real-time updates.',
-                tech: ['React', 'Node.js', 'PostgreSQL', 'Stripe'],
+                title: 'Research Paper',
+                description: 'A groundbreaking research paper on computational methods and advanced algorithms.',
+                arxiv: 'https://arxiv.org/abs/2601.03330',
               },
-              {
-                title: 'Task Management App',
-                description: 'Collaborative task management tool with real-time synchronization, team features, and analytics dashboard.',
-                tech: ['TypeScript', 'Supabase', 'Tailwind CSS'],
-              },
-              {
-                title: 'Portfolio Website Builder',
-                description: 'Drag-and-drop website builder that helps creators build beautiful portfolio websites without coding.',
-                tech: ['Next.js', 'MongoDB', 'AWS S3'],
-              },
-              {
-                title: 'Weather Forecast App',
-                description: 'Real-time weather application with location-based forecasts, interactive maps, and weather alerts.',
-                tech: ['React', 'OpenWeather API', 'Chart.js'],
-              },
-            ].map((project) => (
-              <div key={project.title} className="bg-white rounded-2xl p-6 border border-gray-200 hover:border-blue-300 transition-all duration-300 hover:shadow-lg">
+            ].map((publication) => (
+              <div key={publication.title} className="bg-white rounded-2xl p-6 border border-gray-200 hover:border-blue-300 transition-all duration-300 hover:shadow-lg">
                 <div className="flex items-start gap-3 mb-4">
                   <Briefcase size={24} className="text-blue-600 mt-1" />
-                  <h3 className="text-2xl font-semibold text-gray-900">{project.title}</h3>
+                  <h3 className="text-2xl font-semibold text-gray-900">{publication.title}</h3>
                 </div>
-                <p className="text-gray-700 mb-4 leading-relaxed">{project.description}</p>
-                <div className="flex flex-wrap gap-2">
-                  {project.tech.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-sm"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                <p className="text-gray-700 mb-6 leading-relaxed">{publication.description}</p>
+                <a
+                  href={publication.arxiv}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200"
+                >
+                  View on arXiv
+                </a>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="contact" className="min-h-screen flex items-center justify-center px-6 py-20">
-        <div className="max-w-2xl w-full">
-          <h2 className="text-4xl font-bold text-gray-900 mb-12 text-center">Get In Touch</h2>
-          <div className="bg-white rounded-2xl p-8 border border-gray-200">
-            <p className="text-lg text-gray-700 mb-8 text-center">
-              I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
-            </p>
-            <form className="space-y-6">
-              <div>
-                <label htmlFor="name" className="block text-gray-700 mb-2">Name</label>
-                <input
-                  type="text"
-                  id="name"
-                  className="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:border-blue-500 transition-colors duration-200"
-                  placeholder="Your name"
-                />
-              </div>
-              <div>
-                <label htmlFor="email" className="block text-gray-700 mb-2">Email</label>
-                <input
-                  type="email"
-                  id="email"
-                  className="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:border-blue-500 transition-colors duration-200"
-                  placeholder="your.email@example.com"
-                />
-              </div>
-              <div>
-                <label htmlFor="message" className="block text-gray-700 mb-2">Message</label>
-                <textarea
-                  id="message"
-                  rows={5}
-                  className="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:border-blue-500 transition-colors duration-200 resize-none"
-                  placeholder="Your message..."
-                ></textarea>
-              </div>
-              <button
-                type="submit"
-                className="w-full bg-blue-600 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition-all duration-200 flex items-center justify-center gap-2"
-              >
-                <Send size={20} />
-                Send Message
-              </button>
-            </form>
-          </div>
-        </div>
-      </section>
 
       <footer className="bg-gray-50 border-t border-gray-200 py-8">
         <div className="max-w-6xl mx-auto px-6 text-center text-gray-600">
