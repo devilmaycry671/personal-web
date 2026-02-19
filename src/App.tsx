@@ -48,10 +48,6 @@ function App() {
             Hi, I'm <span className="text-blue-600">Dante Calvo</span>
           </h1>
           <p className="text-2xl text-gray-700 mb-8">Student at John F Kennedy High School</p>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-12">
-            I build exceptional digital experiences that make people's lives easier.
-            Passionate about clean code, elegant design, and innovative solutions.
-          </p>
           <div className="flex gap-4 justify-center">
             <a
               href="https://github.com/yourusername"
