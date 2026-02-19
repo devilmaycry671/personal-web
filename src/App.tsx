@@ -45,9 +45,9 @@ function App() {
             </div>
           </div>
           <h1 className="text-6xl font-bold text-gray-900 mb-4">
-            Hi, I'm <span className="text-blue-600">Your Name</span>
+            Hi, I'm <span className="text-blue-600">Dante Calvo</span>
           </h1>
-          <p className="text-2xl text-gray-700 mb-8">Full Stack Developer & Creative Problem Solver</p>
+          <p className="text-2xl text-gray-700 mb-8">Student at John F Kennedy High School</p>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-12">
             I build exceptional digital experiences that make people's lives easier.
             Passionate about clean code, elegant design, and innovative solutions.
@@ -225,7 +225,7 @@ function App() {
 
       <footer className="bg-gray-50 border-t border-gray-200 py-8">
         <div className="max-w-6xl mx-auto px-6 text-center text-gray-600">
-          <p>&copy; 2024 Your Name. All rights reserved.</p>
+          <p>&copy; 2024 Dante Calvo. All rights reserved.</p>
         </div>
       </footer>
     </div>
