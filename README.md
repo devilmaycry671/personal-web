@@ -2,15 +2,6 @@
 
 A modern, responsive portfolio website built with React, Vite, and Tailwind CSS.
 
-## Features
-
-- ✨ Smooth scrolling navigation
-- 📱 Fully responsive design
-- 🎨 Beautiful gradient design with Tailwind CSS
-- 🔗 Social media links (GitHub, LinkedIn, Email)
-- 📄 Publications section with PDF links
-- ⚡ Fast performance with Vite
-
 ## Tech Stack
 
 - **React 18** - UI library
