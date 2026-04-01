@@ -12,10 +12,149 @@ html {
   scroll-behavior: smooth;
 }
 
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  background: #000;
+  color: #fff;
+  font-family: Inter, "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.industrial-site {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06)),
+    #000;
+}
+
+.industrial-frame {
+  position: relative;
+}
+
+.industrial-shell {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+.industrial-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 74px 74px, 74px 74px;
+}
+
+.industrial-scanlines {
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(255, 255, 255, 0.04) 50%,
+    transparent 100%
+  );
+  background-size: 100% 4px;
+  mix-blend-mode: screen;
+  opacity: 0.4;
+}
+
+.industrial-noise {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.08), transparent 24%),
+    radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.05), transparent 18%),
+    radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.04), transparent 22%);
+  mix-blend-mode: screen;
+}
+
+.industrial-display {
+  font-family: "Courier New", "Lucida Console", monospace;
+  letter-spacing: -0.08em;
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.12);
+}
+
+.industrial-photo-panel {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(205, 205, 205, 0.88)),
+    #ddd;
+  min-height: 520px;
+}
+
+.industrial-photo-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  aspect-ratio: 824 / 1024;
+}
+
+.industrial-photo {
+  object-fit: cover;
+  object-position: center 24%;
+  filter: grayscale(1) contrast(1.28) brightness(0.9);
+}
+
+.industrial-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 28%);
+  opacity: 0.6;
+  mix-blend-mode: screen;
+}
+
+.industrial-photo-dots {
+  background-image: radial-gradient(
+    circle,
+    rgba(185, 220, 235, 0.95) 0 1.15px,
+    rgba(255, 255, 255, 0) 1.75px
+  );
+  background-size: 6px 6px;
+  mix-blend-mode: multiply;
+  opacity: 0.85;
+}
+
+.industrial-photo-fade {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.12), transparent 26%, transparent 72%, rgba(0, 0, 0, 0.2)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 30%, rgba(0, 0, 0, 0.22) 100%);
+}
+
+.industrial-photo-overlay {
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 20%, rgba(0, 0, 0, 0.22) 100%),
+    radial-gradient(circle at center, transparent 40%, rgba(0, 0, 0, 0.22) 100%);
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 768px) {
+  .industrial-grid {
+    background-size: 40px 40px, 40px 40px;
+  }
+
+  .industrial-photo-panel {
+    min-height: 360px;
+  }
+
+  .industrial-photo-shell {
+    min-height: 360px;
+  }
 }
