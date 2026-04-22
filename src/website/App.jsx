@@ -51,7 +51,7 @@ const career = [
 ];
 
 const awards = [
-  "Built an emerging portfolio of self-directed AI, mathematics, and interface experiments.",
+  "University of Guam Math Day Gold Medalist (2026)",
   "Maintains a disciplined practice of exploring difficult ideas through code, notes, and visual systems.",
   "Developing a cross-disciplinary voice that connects research curiosity with practical making.",
 ];
