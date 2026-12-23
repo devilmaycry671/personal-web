@@ -38,7 +38,7 @@ const projects = [
 const career = [
   {
     period: "2025-NOW",
-    role: "Freshman Research Explorer",
+    role: "Sophomore Research Explorer",
     place: "John F. Kennedy High School / Guam",
     note: "Developing an early body of work around artificial intelligence, machine learning, and mathematics through self-directed study and digital experiments.",
   },
@@ -200,7 +200,7 @@ function App() {
                 <div className="grid gap-5 xl:grid-cols-[1fr_0.78fr]">
                   <div className="space-y-5 text-[15px] leading-[1.55] text-white/78">
                     <p>
-                      Dante Calvo is a freshman at John F. Kennedy High School on
+                      Dante Calvo is a sophomore at John F. Kennedy High School on
                       Guam with a deep interest in artificial intelligence,
                       machine learning, and mathematics. His work begins with
                       curiosity and turns into systems, notes, and experiments
