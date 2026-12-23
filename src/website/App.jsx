@@ -84,7 +84,7 @@ const awards = [
   {
     title: "3rd Place in Best Show",
     issuer: "Junior Achievement",
-    date: "Feb 2025",
+    date: "Feb 2026",
   },
 ];
 
