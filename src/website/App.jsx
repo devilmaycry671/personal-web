@@ -51,9 +51,41 @@ const career = [
 ];
 
 const awards = [
-  "University of Guam Math Day Gold Medalist (2026)",
-  "Maintains a disciplined practice of exploring difficult ideas through code, notes, and visual systems.",
-  "Developing a cross-disciplinary voice that connects research curiosity with practical making.",
+  {
+    title: "Guam Math Olympiad Gold Medalist",
+    issuer: "University of Guam",
+    date: "Mar 2026",
+  },
+  {
+    title: "2nd Place in Best Commercial",
+    issuer: "Junior Achievement",
+    date: "Feb 2026",
+  },
+  {
+    title: "2nd Place in Company of the Year",
+    issuer: "Junior Achievement",
+    date: "Feb 2026",
+  },
+  {
+    title: "2nd Place in Product of the Year",
+    issuer: "Junior Achievement",
+    date: "Feb 2026",
+  },
+  {
+    title: "3rd Place in Best Sustainable Product",
+    issuer: "Guam Green Growth",
+    date: "Feb 2026",
+  },
+  {
+    title: "3rd Place in Operations Management",
+    issuer: "Junior Achievement",
+    date: "Feb 2026",
+  },
+  {
+    title: "3rd Place in Best Show",
+    issuer: "Junior Achievement",
+    date: "Feb 2025",
+  },
 ];
 
 const publications = [
@@ -419,14 +451,17 @@ function App() {
                 <div className="mt-8 grid gap-px bg-white/65">
                   {awards.map((award, index) => (
                     <div
-                      key={award}
+                      key={award.title}
                       className="grid gap-px bg-white/65 sm:grid-cols-[70px_1fr]"
                     >
                       <div className="bg-black p-4 text-[11px] uppercase tracking-[0.3em] text-white/38">
                         0{index + 1}
                       </div>
                       <div className="bg-black p-4 text-sm leading-[1.7] text-white/72">
-                        {award}
+                        <div className="text-base text-white">{award.title}</div>
+                        <div className="mt-1 text-white/55">
+                          {award.issuer} / {award.date}
+                        </div>
                       </div>
                     </div>
                   ))}
