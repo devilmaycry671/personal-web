@@ -33,6 +33,14 @@ const projects = [
     description:
       "An experimental training dashboard for small neural networks, visualizing how layers, loss, and iteration evolve during repeated study and tinkering.",
   },
+  {
+    code: "PX-04",
+    title: "Legacy Films",
+    year: "2026",
+    href: "https://legacyfilms671.com/",
+    description:
+      "A portfolio website for Guam filmmaker and photographer Kevin Milan, with image-led galleries for his films and stills.",
+  },
 ];
 
 const career = [
@@ -378,7 +386,7 @@ function App() {
                     </h2>
                   </div>
                   <div className="hidden text-[11px] uppercase tracking-[0.28em] text-white/35 md:block">
-                    03 entries
+                    {String(projects.length).padStart(2, "0")} entries
                   </div>
                 </div>
 
@@ -393,7 +401,19 @@ function App() {
                       </div>
                       <div className="bg-black p-4">
                         <h3 className="text-2xl font-medium tracking-[-0.05em] text-white">
-                          {project.title}
+                          {project.href ? (
+                            <a
+                              href={project.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 underline decoration-white/40 underline-offset-4 transition hover:decoration-white"
+                            >
+                              {project.title}
+                              <ArrowUpRight className="h-5 w-5 shrink-0" />
+                            </a>
+                          ) : (
+                            project.title
+                          )}
                         </h3>
                         <p className="mt-3 max-w-2xl text-sm leading-[1.7] text-white/68">
                           {project.description}
